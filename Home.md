@@ -3,46 +3,46 @@ Welcome to the hadoop-hbase-setup wiki!
 Installation and Configuration of Hadoop and HBase in 
 Pseudo-Distribution Mode
 
-Pre-Requisite : 
+**Pre-Requisite :** 
 Ubuntu 13.10
 Oracle Java 7
 OpenSSH
 Hadoop 1.2.1
 HBase 0.94.20
 
-Oracle Java Installation : 
+**Oracle Java Installation : **
 sudo add-apt-repository ppa:webupd8team/java
 sudo apt-get update
 sudo apt-get install oracle-java7-installer
 Java -version
 
-OpenSSH Installation : 
+**OpenSSH Installation :** 
 sudo apt-get install openssh-server
 ssh-keygen -t rsa -P ""
 cat $HOME/.ssh/id_rsa.pub >> $HOME/.ssh/authorized_keys
 
-Download the Hadoop and HBase packages using wget command: 
+**Download the Hadoop and HBase packages using wget command: **
 
 Hadoop 1.2.1 – wget https://archive.apache.org/dist/hadoop/core/hadoop-1.2.1/hadoop-1.2.1.tar.gz
 HBase 0.94.20 – wget http://archive.apache.org/dist/hbase/hbase-0.94.20/hbase-0.94.20.tar.gz
 
-Extract the downloaded packages :
+**Extract the downloaded packages :**
 tar xzf hadoop-1.2.1.tar.gz
 tar xzf hbase-0.94.20.tar.gz
 
-Set Environment Variables : 
+**Set Environment Variables : **
 Configure the following environment variables in both /etc/profile and /etc/bash.bashrc file,
 
-# Java Environment Variable
+** Java Environment Variable**
 export JAVA_HOME=/usr/lib/jvm/java-7-oracle
 export PATH=$PATH:$JAVA_HOME/bin
 
-# Hadoop Environment Variable
+** Hadoop Environment Variable**
 export HADOOP_HOME=path-to-your-hadoop-extracted directory
 export PATH=$PATH:$HADOOP_HOME/bin
 export HADOOP_CONF_DIR=$HADOOP_HOME/conf
 
-# HBASE Environment Variable
+**HBASE Environment Variable**
 export HBASE_HOME=path-to-your-hbase-extracted directory
 export PATH=$PATH:$HBASE_HOME/bin
 
@@ -50,7 +50,7 @@ Note : Use below command to refresh the file
 source /etc/profile
 source /etc/bash.bashrc
 
-Hadoop Installation and Configuration :
+**Hadoop Installation and Configuration :**
 
 Create a following directories in your home folder,
 mkdir  mapreducedata
@@ -60,7 +60,7 @@ Navigate to $HADOOP_HOME/conf and open hadoop-env.sh file to add the following,
 export JAVA_HOME=/usr/lib/jvm/java-7-oracle/
 export HADOOP_HOME_WARN_SUPPRESS="TRUE"
 
-core-site.xml
+**core-site.xml**
 <configuration>
 <property>
 <name>fs.default.name</name>
@@ -68,7 +68,7 @@ core-site.xml
 </property>
 </configuration
 
-hdfs-site.xml
+**hdfs-site.xml**
 <configuration>
 <property>
 <name>dfs.name.dir</name>
@@ -84,7 +84,7 @@ hdfs-site.xml
 </property>
 </configuration>
 
-mapred-site.xml
+**mapred-site.xml**
 <configuration>
 <property>
 <name>mapred.job.tracker</name>
@@ -105,12 +105,12 @@ hostname
 slaves
 hostname
 
-Formatting the HDFS via the Namenode 
+**Formatting the HDFS via the Namenode **
 
 hadoop namenode -format
 hadoop dfsadmin -report
 
-Starting/Stopping your Hadoop
+**Starting/Stopping your Hadoop**
 
 start-all.sh/stop-all.sh
 
@@ -123,13 +123,13 @@ DataNode
 JobTracker
 TaskTracker
 
-HBase Installation and Configuration :
+**HBase Installation and Configuration :**
 
 hbase.env.sh
 export JAVA_HOME=/usr/lib/jvm/java-7-oracle/
 export HBASE_MANAGES_ZK=true
 
-hbase-site.xml
+**hbase-site.xml**
 <property>
 <name>hbase.rootdir</name>
 <value>hdfs://hostname:9000/hbase</value>
@@ -151,7 +151,7 @@ hbase-site.xml
 <value>2181</value>
 </property>
 
-regionserver.xml
+**regionserver.xml**
 hostname
 
 Starting/Stopping your HBase
@@ -171,14 +171,14 @@ HRegionServer
 HquorumPeer
 
 
-Hadoop Web UI :
+**Hadoop Web UI :**
 
 Namenode : http://localhost:50070/dfshealth.jsp
 Secondary Namenode : http://localhost:50090/status.jsp
 Job Tracker : http://localhost:50030/jobtracker.jsp
 Task Tracker : http://localhost:50060/tasktracker.jsp
 
-HBase Web UI :
+**HBase Web UI :**
 
 Master : http://localhost:60010/master-status
 Region Servers : http://localhost:60030/rs-status
@@ -190,7 +190,7 @@ h-rider
 Reference Link:
 http://www.tutorialspoint.com/hbase/
 
-HBase Data Definition Language (DDL) :
+**HBase Data Definition Language (DDL) :**
 
 status
 version
@@ -208,7 +208,7 @@ drop "tablename"
 dropall "tablename"
 grant
 
-HBase Data Manipulation Language (DML) :
+**HBase Data Manipulation Language (DML) :**
 
 put "tablename","rowkey","columnfamily:qualifiername","value"
 get "tablename","rowkey"
